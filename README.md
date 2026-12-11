@@ -12,7 +12,7 @@ Commerce angle: fit and size guidance that cuts returns).
 
 ![The studio](docs/screenshots/01-studio-home.png)
 
-**Demo video (0:55, live API):** [YouTube](https://youtu.be/kQMtRHpakqg) · [`docs/demo.mp4`](docs/demo.mp4) · **Devpost:** [FitWeave on HackTheFashion Global '26](https://devpost.com/software/fitweave) · **Submission copy:** [`docs/submission.md`](docs/submission.md)
+**Demo video (1:03, live API):** [YouTube](https://youtu.be/3hibXwbyWqk) · [`docs/demo.mp4`](docs/demo.mp4) · **Devpost:** [FitWeave on HackTheFashion Global '26](https://devpost.com/software/fitweave) · **Submission copy:** [`docs/submission.md`](docs/submission.md)
 
 ---
 
@@ -169,7 +169,8 @@ scripts/test-engines.ts
 
 - Track: Styling & Wardrobe (explains why in the submission description).
 - Repository: public, MIT (`LICENSE`), setup in this README, no key committed.
-- Demo video: `docs/demo.mp4` — 0:55, live API, title card + real two-step run + an end card with
+- Demo video: `docs/demo.mp4` — 1:03 (the rules ask for a 1–3 minute public demo), live API, title
+  card + real two-step run + an end card with
   the call chain and latencies. A 1280×720 upload thumbnail is in
   `docs/thumbnail-youtube-1280x720.png`.
 - Testing access: deployed URL (or the build instructions above); demo mode lets a judge click through
