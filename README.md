@@ -170,7 +170,8 @@ scripts/test-engines.ts
 - Track: Styling & Wardrobe (explains why in the submission description).
 - Repository: public, MIT (`LICENSE`), setup in this README, no key committed.
 - Demo video: `docs/demo.mp4` — 0:55, live API, title card + real two-step run + an end card with
-  the call chain and latencies.
+  the call chain and latencies. A 1280×720 upload thumbnail is in
+  `docs/thumbnail-youtube-1280x720.png`.
 - Testing access: deployed URL (or the build instructions above); demo mode lets a judge click through
   the full experience even without a key.
 - Judges may score on description, screenshots and video alone — the screenshots above cover the flow.
