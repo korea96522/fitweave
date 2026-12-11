@@ -1,0 +1,30 @@
+{
+  "name": "fitweave",
+  "version": "0.1.0",
+  "private": true,
+  "description": "FitWeave \u2014 compose a complete, personalised outfit on your own photo, one garment at a time, with Clothsy AI virtual try-on.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "tsc --noEmit",
+    "test": "tsc -p tsconfig.test.json && node .test-build/scripts/test-engines.js && node .test-build/scripts/test-clothsy.js",
+    "test:api": "tsc -p tsconfig.test.json && node .test-build/scripts/test-clothsy.js"
+  },
+  "dependencies": {
+    "next": "15.5.29",
+    "react": "19.0.0",
+    "react-dom": "19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.5",
+    "@types/react": "19.0.7",
+    "@types/react-dom": "19.0.3",
+    "autoprefixer": "10.4.20",
+    "clsx": "2.1.1",
+    "postcss": "8.4.49",
+    "tailwindcss": "3.4.17",
+    "typescript": "5.7.3"
+  }
+}

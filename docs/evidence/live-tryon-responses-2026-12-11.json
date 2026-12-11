@@ -1,0 +1,26 @@
+[
+  {
+    "status": 200,
+    "body": {
+      "id": "3be470d3-092e-4613-8750-4e80a599b103",
+      "status": "success",
+      "resultUrl": "https://api.clothsyai.fabricvton.com/i/Y214aW83a2F1MDN4MnA5MGU1bm9qZXBpaS4xNzk3MDYwODk0.Wb33aSsVU2wHaZnJcyTYLSRnfCw",
+      "simulated": false,
+      "cached": false,
+      "credits": 1,
+      "latencyMs": 15379
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "id": "6d54c313-e14f-4c0a-a502-ec0df2838b3e",
+      "status": "success",
+      "resultUrl": "https://api.clothsyai.fabricvton.com/i/Y214aW83d2U5MDN4N3A5MGVoNGplNDZ3cy4xNzk3MDYwOTEw.QU2ZboweY2yyme431kk7fU8SLtZ",
+      "simulated": false,
+      "cached": false,
+      "credits": 1,
+      "latencyMs": 15706
+    }
+  }
+]
