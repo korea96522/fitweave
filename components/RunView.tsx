@@ -115,9 +115,10 @@ export function RunView() {
           <p className="text-[11.5px] leading-relaxed text-muted">
             {run.error ?? "You stopped the weave. Nothing after this point was charged."}
           </p>
-          {run.errorCode === "PERSON_PHOTO_REJECTED" ? (
+          {run.errorCode === "PERSON_PHOTO_REJECTED" || run.errorCode === "IMAGE_REJECTED" ? (
             <p className="text-[11.5px] leading-relaxed text-muted">
-              Replace the photo with a full-length shot of one adult, standing, facing the camera.
+              A photo works best as a tight head-to-toe shot where you fill the frame — one adult,
+              standing and facing the camera. A wider shot with a lot of empty space can be rejected.
             </p>
           ) : null}
           <div className="flex gap-2 pt-1">

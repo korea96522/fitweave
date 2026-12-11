@@ -68,7 +68,7 @@ export const FRIENDLY_ERRORS: Record<ClothsyErrorCode, string> = {
   NOT_FOUND: "That try-on could not be found.",
   IMAGE_TOO_LARGE: "That image is over 4 MB — resize it and try again.",
   PERSON_PHOTO_REJECTED: "Use a clear, full-length photo of one adult.",
-  IMAGE_REJECTED: "That image cannot be used for a try-on.",
+  IMAGE_REJECTED: "That photo was rejected by the try-on service.",
   GARMENT_REJECTED: "This piece is not available for virtual try-on.",
   RATE_LIMITED: "Too many try-ons at once — give it a few seconds.",
   INTERNAL_ERROR: "Clothsy had a problem. Retrying is safe.",

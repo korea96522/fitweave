@@ -60,14 +60,13 @@ The build ships two modes: demo mode (no key — pre-rendered chain frames, labe
 
 `tsc --noEmit` clean, `next build` clean, and `npm test` runs 54 assertions (stylist, colour harmony, fit engine, and the Clothsy client's retry / poll / consent / error mapping against a local fake of the API, so tests cost no credits).
 
-One finding worth recording: a photo where the subject occupies a small part of the frame was rejected with `422 IMAGE_REJECTED` for every garment, while the same person re-framed (tight head-to-toe crop, 1080×1425) went through first time. The studio already asks for "full length, head to toe in frame" and maps that code to "That image cannot be used for a try-on", but the experiment is why the demo photo is `public/mock/model-portrait.jpg` rather than the looser original.
+One finding worth recording: a photo where the subject occupies a small part of the frame was rejected with `422 IMAGE_REJECTED` for every garment, while the same person re-framed (tight head-to-toe crop, 1080×1425) went through first time. The studio already asks for "full length, head to toe in frame" and maps that code to a plain message; after this experiment the failure panel also explains the framing (one adult, standing, filling the frame) instead of only saying the photo cannot be used. It is also why the demo photo is `public/mock/model-portrait.jpg` rather than the looser original.
 
 ## Challenges
 
 - **Layering honestly.** Chaining is easy to fake by compositing tiles; doing it for real means each step's person image is the previous step's output. Getting that right meant keeping the chain server-side (so the key and the idempotency keys stay on one side of the wire) and letting the browser treat each frame as data, not as state it can invent.
 - **Cost discipline.** Credits are a real budget. Content-hashed idempotency keys plus a result cache mean re-running a look, refreshing, or clicking twice never bills twice — 2 of 4 spent credits were spent on purpose, on the recorded demo.
-- **Photo quality as an API boundary.** Rejections are a product surface, not an edge case: the studio explains them in the shopper's language and never silently retries a 422.
-- **Provenance.** Result bytes are never re-encoded (the image optimiser is off), so Clothsy's embedded AI provenance survives; every result is labelled "AI-generated try-on" in the UI and in the `alt` text.
+- **Photo quality as an API boundary.** Rejections are a product surface, not an edge case: the studio explains them in the shopper's language and never silently retries a 422.- **Provenance.** Result bytes are never re-encoded (the image optimiser is off), so Clothsy's embedded AI provenance survives; every result is labelled "AI-generated try-on" in the UI and in the `alt` text.
 
 ## Accomplishments
 
