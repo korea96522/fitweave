@@ -5,7 +5,7 @@
 **Track:** Styling & Wardrobe (Clothsy API access form: Virtual Try-On Innovation — the closest of the four tracks that form offered)
 **Entrant:** @korea96522 (solo)
 **Repo:** https://github.com/korea96522/fitweave
-**Demo video:** https://youtu.be/kQMtRHpakqg — 0:55, end to end on the live API (`docs/demo.mp4`)
+**Demo video:** https://youtu.be/3hibXwbyWqk — 1:03, end to end on the live API (`docs/demo.mp4`)
 **Devpost:** https://devpost.com/software/fitweave
 **License:** MIT
 
