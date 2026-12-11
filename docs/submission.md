@@ -4,8 +4,9 @@
 **Tagline:** See the whole look. On you.
 **Track:** Styling & Wardrobe (Clothsy API access form: Virtual Try-On Innovation — the closest of the four tracks that form offered)
 **Entrant:** @korea96522 (solo)
-**Repo:** https://github.com/korea96522/fitweave _(to be published)_
-**Demo video:** `docs/demo.mp4` — 0:55, end to end on the live API (YouTube link to be added)
+**Repo:** https://github.com/korea96522/fitweave
+**Demo video:** https://youtu.be/kQMtRHpakqg — 0:55, end to end on the live API (`docs/demo.mp4`)
+**Devpost:** https://devpost.com/software/fitweave
 **License:** MIT
 
 ---
@@ -77,7 +78,7 @@ One finding worth recording: a photo where the subject occupies a small part of 
 
 ## What is next
 
-- Publish the repo and the demo video, then submit to HackTheFashion Global '26.
+- _Done on 2026-12-11: the repo and the demo video are public and the project is submitted to HackTheFashion Global '26._
 - Swap the 8-piece capsule for a real catalogue (same `Garment` type, size charts included) and move the cache/ledger to Redis or Postgres for multi-instance deploys.
 - Ask the API for the outer layer first when the chain needs it (coat over knit), instead of assuming top → bottom → outer.
 - Sell the fit verdict to the shop as a returns signal: the return-risk score is the part a merchant would pay for.

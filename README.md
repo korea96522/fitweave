@@ -12,7 +12,7 @@ Commerce angle: fit and size guidance that cuts returns).
 
 ![The studio](docs/screenshots/01-studio-home.png)
 
-**Demo video (0:55, live API):** [`docs/demo.mp4`](docs/demo.mp4) · **Submission copy:** [`docs/submission.md`](docs/submission.md)
+**Demo video (0:55, live API):** [YouTube](https://youtu.be/kQMtRHpakqg) · [`docs/demo.mp4`](docs/demo.mp4) · **Devpost:** [FitWeave on HackTheFashion Global '26](https://devpost.com/software/fitweave) · **Submission copy:** [`docs/submission.md`](docs/submission.md)
 
 ---
 
