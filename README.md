@@ -25,9 +25,34 @@ decisions before and after each API call:
 | --- | --- |
 | **Style engine** (`lib/stylist.ts`) | Ranks every top × bottom × outer combination in the closet against warmth (from the temperature), formality (from the occasion), colour harmony (HSL distance and neutrals), pattern rules and a style preference. Returns the top three with human-readable reasons. Deterministic and unit-tested. |
 | **Fit engine** (`lib/fit.ts`) | Compares each garment's flat measurements with the shopper's body and a per-cut ideal ease band, producing a recommended size, a confidence level, a return-risk score per piece and a look-level verdict. |
-| **Chained try-on** (`components/StudioProvider.tsx`) | Step *n*'s `resultUrl` becomes step *n+1*'s `personImageUrl`. Bottom → top → outer layers are applied in order, so the whole outfit lands on one photo instead of three unrelated tiles. |
+| **Chained try-on** (`components/StudioProvider.tsx`) | Step *n*'s `resultUrl` becomes step *n+1*'s `personImageUrl`. Top → bottom → outer layers are applied in order, so the whole outfit lands on one photo instead of three unrelated tiles. |
 | **Cost and reliability** (`lib/clothsy.ts`, `app/api/tryon/route.ts`) | Content-hashed `Idempotency-Key` per (photo, garment, step), sync-then-poll, retry only on `429/500/502/503` with backoff and `Retry-After`, credit ledger, process-local result cache so a re-run never bills twice, 12-starts-per-minute rate guard. |
 | **Consent and disclosure** | The photo is gated behind an adult + consent checkbox, the key never leaves the server, image ids and result URLs are treated as 24-hour values, and every result is labelled "AI-generated try-on" in the UI and in `alt` text (the API also embeds provenance metadata in the file). |
+
+### The return-risk score explains itself
+
+A score a shopper cannot inspect is a score they will not trust. Directly under the verdict sits a
+collapsible panel (`lib/explain.ts`, `components/FitExplainPanel.tsx`) that prints the three inputs the
+score was actually computed from, with the live numbers from the same functions that produced it:
+
+1. **Measurements** — the recommended size's chest or waist against the shopper's own, per piece
+   ("Top — Ivory Cable Knit M: chest 110 cm garment vs your 100 cm, +10 cm").
+2. **Ease** — each piece's ease against the band its cut is drafted for, and which piece, if any, sits
+   outside that band ("outer +18 cm in its 12–20 cm band").
+3. **Layers** — the weave order, and whether the outer layer leaves room over the knit
+   ("the coat leaves 8 cm of chest room over the knit, so the coat stacks instead of pulling").
+
+The panel closes with the reason the score exists:
+
+> Fit and size mismatch is the main reason online fashion orders come back. FitWeave pairs three-layer
+> chaining with an explainable return-risk score to raise purchase confidence and cut the round trip of
+> return logistics.
+
+It is deliberately qualitative — low, medium or high, from measurements you can check against the size
+chart. No projected return-rate reduction is claimed, and no percentage appears anywhere in the panel,
+because we have not measured one.
+
+![The score explained](docs/screenshots/11-explain-panel.png)
 
 ## The experience
 
@@ -39,7 +64,8 @@ decisions before and after each API call:
 3. **Weave** — a step-by-step progress view: each garment's state, latency, credit and the running
    total, with cancel.
 4. **The look** — full result, a layer strip to inspect each step, a compare slider against the
-   original photo, the fit verdict with per-piece sizes, the shopping list, save and download.
+   original photo, the fit verdict with per-piece sizes, the score explained underneath it, the
+   shopping list, save and download.
 
 | Weaving | The look | Compare |
 | --- | --- | --- |
@@ -84,9 +110,9 @@ npm run dev                    # http://localhost:3000
 ```bash
 npm run build                  # production build (Next.js 15, App Router)
 npm start
-npm test                       # 54 assertions: stylist, fit engine, and the Clothsy client
-                               # against a local fake of the API (retry, poll, consent, errors)
-                               # — the tests never spend credits
+npm test                       # 70 assertions: stylist, fit engine, the explained score,
+                               # and the Clothsy client against a local fake of the API
+                               # (retry, poll, consent, errors) — the tests never spend credits
 npm run lint                   # tsc --noEmit
 ```
 
@@ -138,6 +164,7 @@ lib/
   clothsy.ts            server-only API client: retries, sync-then-poll, typed errors
   stylist.ts            outfit ranking + colour harmony
   fit.ts                size advice + return risk
+  explain.ts            the three inputs behind the return-risk score, in words
   garments.ts           8-piece capsule with attributes and size charts
   client.ts             browser side of the API + SHA-256 idempotency keys
   storage.ts            IndexedDB photo, localStorage looks and body profile

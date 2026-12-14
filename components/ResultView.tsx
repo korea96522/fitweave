@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { fitLook } from "@/lib/fit";
 import { scoreOutfit } from "@/lib/stylist";
+import { FitExplainPanel } from "./FitExplainPanel";
 import { useStudio } from "./StudioProvider";
 import { Icon, Label, ScoreBar } from "./ui";
 
@@ -236,6 +237,8 @@ export function ResultView() {
               Adjust your measurements
             </Link>
           </div>
+
+          <FitExplainPanel items={selectedItems} body={body} />
 
           <div className="rounded-xl border border-line/80 p-3.5">
             <div className="mb-2 flex items-center justify-between">

@@ -5,6 +5,7 @@
 import { GARMENTS, garmentById } from "../lib/garments";
 import { buildOutfits, judgeColourPair, scoreOutfit, targetWarmth } from "../lib/stylist";
 import { DEFAULT_BODY, fitLook, recommendSize } from "../lib/fit";
+import { CHAIN, explainFit } from "../lib/explain";
 import type { Garment, StylingBrief } from "../lib/types";
 
 let passed = 0;
@@ -151,6 +152,97 @@ assert(
   ["low", "medium", "high"].includes(look.overall) && look.headline.length > 5,
   "look-level fit verdict is produced",
 );
+
+/* ---------------------------------------------------------------- explain -- */
+
+const fullLook = items(["sweater-ivory", "trousers-charcoal", "coat-camel"]);
+const explanation = explainFit(fullLook, DEFAULT_BODY);
+
+assert(explanation.lines.length === 3, "the explain panel prints exactly three inputs");
+assert(
+  explanation.lines.map((line) => line.label).join("|") === "Measurements|Ease|Layers",
+  "the three inputs are measurements, ease and layers",
+);
+assert(
+  explanation.lines[0].text.includes("110 cm garment vs your 100 cm") &&
+    explanation.lines[0].text.includes("+10 cm"),
+  "the measurement line quotes the real chest gap",
+  explanation.lines[0].text,
+);
+assert(
+  explanation.lines[0].text.includes("88 cm garment vs your 84 cm") &&
+    explanation.lines[0].text.includes("+4 cm"),
+  "the measurement line quotes the real waist gap",
+  explanation.lines[0].text,
+);
+assert(
+  explanation.lines[1].text.includes("8–14 cm band") &&
+    explanation.lines[1].text.includes("12–20 cm band"),
+  "the ease line quotes each cut's ideal band",
+  explanation.lines[1].text,
+);
+assert(
+  explanation.lines[1].text.includes("adds nothing to the risk"),
+  "a look inside every band reports no ease penalty",
+  explanation.lines[1].text,
+);
+assert(
+  explanation.lines[2].text.includes("3 layers") &&
+    explanation.lines[2].text.includes("8 cm of chest room"),
+  "the layer line measures the coat's room over the knit",
+  explanation.lines[2].text,
+);
+assert(
+  explanation.lines.every((line) => !line.text.includes("%")) &&
+    !explanation.impact.en.includes("%") &&
+    !explanation.impact.ko.includes("%"),
+  "nothing in the panel invents a return-rate percentage",
+);
+assert(
+  explanation.impact.ko ===
+    "온라인 패션 커머스에서 반품의 주원인은 사이즈와 핏 불일치입니다. FitWeave는 3단 레이어 체이닝과 설명 가능한 반품 위험 점수를 결합해 구매 확신을 높이고 왕복 반품 물류 손실을 줄입니다.",
+  "the impact statement is the agreed sentence, word for word",
+);
+assert(CHAIN.join("|") === "top|bottom|outer", "the explained chain matches the weave order");
+assert(
+  explanation.pieces.every(
+    (piece) => piece.returnRisk === recommendSize(piece.garment, DEFAULT_BODY).returnRisk,
+  ),
+  "every explained piece carries the same risk the fit engine returns",
+);
+
+const smaller = explainFit(fullLook, { ...DEFAULT_BODY, chest: 92, waist: 76 });
+assert(
+  smaller.lines[0].text !== explanation.lines[0].text &&
+    smaller.pieces.some((piece) => piece.bodyCm === 92 || piece.bodyCm === 76),
+  "the panel follows a changed body profile",
+  smaller.lines[0].text,
+);
+
+const tightCoat: Garment = {
+  ...garmentById("coat-camel")!,
+  id: "test-tight-coat",
+  sizeChart: [{ size: "S", chest: 96, waist: 96, hip: 100, length: 100 }],
+};
+const tight = explainFit([garmentById("sweater-ivory")!, tightCoat], DEFAULT_BODY);
+assert(
+  tight.pieces.find((piece) => piece.garment.category === "outer")!.outsideCm > 0 &&
+    tight.lines[1].text.includes("outside the band"),
+  "a coat outside its band is reported as the thing lifting the score",
+  tight.lines[1].text,
+);
+assert(
+  tight.lines[2].text.includes("less chest room"),
+  "a coat that cannot fit over the knit is called out in the layer line",
+  tight.lines[2].text,
+);
+
+const topOnly = explainFit([garmentById("sweater-ivory")!], DEFAULT_BODY);
+assert(
+  topOnly.lines[0].text.includes("Only one of the two") && topOnly.lines[2].text.includes("One layer"),
+  "a single-piece look degrades gracefully instead of inventing a comparison",
+);
+assert(explainFit([], DEFAULT_BODY).lines.length === 3, "an empty look still renders three honest lines");
 
 /* ----------------------------------------------------------------- report -- */
 

@@ -24,6 +24,7 @@
     "lib/garments.ts",
     "lib/stylist.ts",
     "lib/fit.ts",
+    "lib/explain.ts",
     "lib/clothsy.ts"
   ]
 }

@@ -22,7 +22,17 @@ FitWeave is a styling studio rather than a try-on button: it composes a complete
 1. **One photo.** The shopper adds a single full-length photo. It stays in the browser (IndexedDB) and only leaves it as a Clothsy image id when a try-on runs. An adult + consent checkbox gates every run, in the UI and again on the server.
 2. **A stylist, not a slot machine.** A brief (occasion, outside temperature, style) is scored against eight capsule pieces by warmth, formality, colour harmony, pattern rules and cut. Three ranked looks come back with reasons — "Warmth 4.3/5 — right for 6 °C", "Tonal neutrals with depth: Ivory + Charcoal". Deterministic and unit-tested, so the same brief always ranks the same way.
 3. **Weave.** Each garment is placed on the *result of the previous step*: the knit goes on the base photo, then the trousers go on the person now wearing the knit. One chain, one photo — not three unrelated tiles. The progress view shows each step's latency and the credit it spent, with cancel.
-4. **The look.** Full result, a strip to inspect each layer, a compare slider against the original photo, the fit verdict (recommended size, confidence, return-risk per piece), the shopping list, save and download.
+4. **The look.** Full result, a strip to inspect each layer, a compare slider against the original photo, the fit verdict (recommended size, confidence, return-risk per piece), the score explained underneath it, the shopping list, save and download.
+
+## Impact
+
+Fit and size mismatch is the main reason online fashion orders come back, and the round trip of a return is a cost the shopper and the shop both pay. FitWeave pairs three-layer chaining with an explainable return-risk score to raise purchase confidence and cut the round trip of return logistics.
+
+The "explainable" part is not a caption: under the verdict, a collapsible panel prints the three inputs the score was computed from, with the shopper's own numbers — the recommended size's chest or waist against their body, each piece's ease against the band its cut is drafted for, and whether the outer layer leaves room over the knit. A shopper who can see why a score is "medium" knows which size to change; the panel is also the part a merchant could surface as a returns signal.
+
+The claim stays qualitative on purpose. The score is low / medium / high from measurements that can be checked against the size chart, and no return-rate reduction is quoted, because we have not measured one.
+
+![The score explained](screenshots/11-explain-panel.png)
 
 ## How it is built
 
@@ -59,7 +69,7 @@ The build ships two modes: demo mode (no key — pre-rendered chain frames, labe
 | Whole two-step weave through the UI | **32.2 s**, "Live API · 2 credits spent" in the header |
 | Credits after all validation and demo runs | **96 / 100** (4 spent: 2 validation + 2 demo; every failed call was refunded) |
 
-`tsc --noEmit` clean, `next build` clean, and `npm test` runs 54 assertions (stylist, colour harmony, fit engine, and the Clothsy client's retry / poll / consent / error mapping against a local fake of the API, so tests cost no credits).
+`tsc --noEmit` clean, `next build` clean, and `npm test` runs 70 assertions (stylist, colour harmony, fit engine, the explained return-risk score, and the Clothsy client's retry / poll / consent / error mapping against a local fake of the API, so tests cost no credits).
 
 One finding worth recording: a photo where the subject occupies a small part of the frame was rejected with `422 IMAGE_REJECTED` for every garment, while the same person re-framed (tight head-to-toe crop, 1080×1425) went through first time. The studio already asks for "full length, head to toe in frame" and maps that code to a plain message; after this experiment the failure panel also explains the framing (one adult, standing, filling the frame) instead of only saying the photo cannot be used. It is also why the demo photo is `public/mock/model-portrait.jpg` rather than the looser original.
 
@@ -98,7 +108,7 @@ npm install
 cp .env.example .env.local     # add CLOTHSY_API_KEY, or leave empty for demo mode
 npm run dev                    # http://localhost:3000
 npm run build && npm start     # production
-npm test                       # 54 assertions, no credits spent
+npm test                       # 70 assertions, no credits spent
 ```
 
 `GET /api/health` reports the mode, the credit ledger and the cache size — the fastest way to see whether a key is wired up.
